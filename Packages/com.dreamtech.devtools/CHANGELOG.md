@@ -2,6 +2,17 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.4.4] - 2026-12-02
+
+### Fixed
+- **Kết quả dài của lệnh không còn bị mất.** Trước đây mọi kết quả chỉ hiện trong toast một dòng: xuống dòng bị gộp thành dấu cách, cắt ở 110 ký tự, tắt sau 3 giây. Lệnh kiểu "Show status" (nhiều dòng, body JSON dài) vì thế không đọc được gì. Giờ kết quả nhiều dòng hoặc dài hơn toast mở **bảng kết quả** phủ vùng an toàn: đủ mọi dòng, dòng dài tự xuống dòng (cắt khúc 1500 ký tự để không vượt giới hạn mesh chữ), cuộn được, **Copy** chép nguyên văn, nút đóng.
+
+### Added
+- Bảng kết quả tự mở khi lệnh được chạy bằng nút trong panel hoặc thẻ nhanh. Lệnh chạy từ console hay script thì không tự mở (để khỏi che game), nhưng toast ghi "tap to read all": chạm toast (hoặc dòng kết quả trên thẻ nhanh) là mở.
+- Trang Log / Console: dòng có kết quả dài chỉ hiện phần đầu kèm "tap to read all · N characters", chạm để mở bảng kết quả.
+- Lệnh `hud.show-last-result` mở lại kết quả dài gần nhất; `DevToolsHud.IsResultOpen`.
+- Demo: lệnh `demo.show-status` (báo cáo nhiều dòng + body JSON dài); player-smoke chụp bảng kết quả.
+
 ## [0.4.3] - 2026-10-27
 
 ### Added
