@@ -31,6 +31,8 @@ SCRIPT = [
     'ads.rewarded-outcome Normal',
     'hud.show-panel log', 'wait 0.5', 'engine.screenshot true',
     'logs.log-test-error', 'hud.show-panel logs', 'wait 0.5', 'engine.screenshot true',  # the in-game Unity console
+    'demo.show-status', 'hud.show-last-result', 'wait 0.5', 'engine.screenshot true',  # a long answer, read whole
+    'hud.hide-hud', 'wait 0.2',
     'hud.show-panel engine', 'wait 0.5', 'engine.screenshot true',
     'hud.show-panel watch', 'wait 0.5', 'engine.screenshot true',
     'hud.show-panel console', 'wait 0.5', 'engine.screenshot true',

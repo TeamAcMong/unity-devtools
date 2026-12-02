@@ -55,6 +55,8 @@ namespace DreamTech.DevTools.Unity
 			public const float CornerTapRegion = 0.14f;
 			public const int PillBadgeMaxErrors = 99;
 			public const int ToastMaxCharacters = 110;
+			public const int ToastResultCharacters = 72;
+			public const int ResultChunkCharacters = 1500;
 			public const int PathTokenMinLength = 12;
 			public const int MaxLogRows = 150;
 			public const int MaxConsoleRows = 150;
@@ -130,6 +132,7 @@ namespace DreamTech.DevTools.Unity
 			{
 				_instance._open = false;
 				_instance.CloseQuick();
+				_instance.CloseResult();
 			}
 			PlayerPrefs.SetInt(DevToolsKeys.HudHidden, hidden ? 1 : 0);
 		}
@@ -170,6 +173,7 @@ namespace DreamTech.DevTools.Unity
 			var h = _instance;
 			if (h == null || h._hidden || SuppressDrawing || h._root == null || h._root.panel == null) return false;
 			Vector2 p = RuntimePanelUtils.ScreenToPanel(h._root.panel, new Vector2(screen.x, Screen.height - screen.y));
+			if (h._resultEntry != null && h._result != null && h._result.resolvedStyle.display != DisplayStyle.None && h._result.worldBound.Contains(p)) return true;
 			if (h._quickOpen && h._quick != null && h._quick.resolvedStyle.display != DisplayStyle.None && h._quick.worldBound.Contains(p)) return true;
 			var element = h._open ? h._panelElement : h._pill;
 			return element != null && element.resolvedStyle.display != DisplayStyle.None && element.worldBound.Contains(p);
@@ -209,6 +213,14 @@ namespace DreamTech.DevTools.Unity
 		{
 			string full = e.Message.Length > 0 ? e.Message : e.Line;
 			string shortened = ShortenForToast(full);
+			bool longResult = IsLongResult(e.Message);
+			_lastLongResult = longResult ? e : null;
+			if (longResult)
+			{
+				shortened = ToastForLongResult(shortened);
+				// asked for by a tap in the HUD: the answer is what the tester wants to read, open it whole
+				if (_commandBeingRun != null) ShowResult(e);
+			}
 			ShowToast(shortened, e.Ok);
 			if (_quickOpen) ShowQuickResult(shortened, e.Ok);
 			if (_commandBeingRun != null) Flash(_commandBeingRun, e.Ok);

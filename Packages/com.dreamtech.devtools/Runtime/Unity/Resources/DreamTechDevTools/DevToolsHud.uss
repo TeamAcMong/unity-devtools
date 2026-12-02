@@ -912,6 +912,82 @@
     display: none;
 }
 
+/* ---- result sheet: the whole answer of a command that does not fit the toast ----------------------------------- */
+
+.dt-result {
+    position: absolute;
+    background-color: var(--dt-bg);
+    border-width: 1px;
+    border-left-width: 4px;
+    border-color: var(--dt-border-strong);
+    border-left-color: var(--dt-positive);
+    border-radius: var(--dt-radius-panel);
+    overflow: hidden;
+}
+
+.dt-result--error {
+    border-left-color: var(--dt-danger);
+}
+
+.dt-result__header {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    height: 56px;
+    padding: 0 6px 0 14px;
+    border-bottom-width: 1px;
+    border-color: var(--dt-border);
+}
+
+.dt-result__title {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0 8px 0 0;
+    padding: 0;
+    font-size: var(--dt-font-small);
+    color: var(--dt-text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dt-result__copy {
+    margin: 0 4px 0 0;
+}
+
+.dt-result__body {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.dt-result__body .dt-scroll__content {
+    padding: 10px 14px 24px 14px;
+}
+
+.dt-result__text {
+    margin: 0 0 2px 0;
+    padding: 0;
+    font-size: var(--dt-font-small);
+    color: var(--dt-text);
+    white-space: normal;
+}
+
+.dt-result--error .dt-result__text {
+    color: var(--dt-danger-hover);
+}
+
+.dt-result__gap {
+    height: 8px;
+}
+
+.dt-log__more {
+    margin: 4px 0 0 0;
+    padding: 0;
+    font-size: var(--dt-font-caption);
+    color: var(--dt-accent-hover);
+}
+
 /* ---- pill ----------------------------------------------------------------------------------------------------- */
 
 .dt-pill {

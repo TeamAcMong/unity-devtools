@@ -148,6 +148,13 @@ namespace DreamTech.DevTools.Demo
 				return DevResult.Success(_game.Taps + " / " + _game.TapsNeeded);
 			}, blocked: () => _game.Playing ? null : "needs a running level");
 
+			r.Action(Cat, "Show status", () => DevResult.Success(
+				"level " + _game.Data.Level + (_game.Playing ? " (playing, " + _game.Taps + " / " + _game.TapsNeeded + " taps)" : " (not playing)") + "\n" +
+				"gems " + _game.Data.Gems + ", gift streak " + _game.Data.GiftStreak + ", gift " + (_game.GiftAvailable ? "available" : "claimed today") + "\n" +
+				"queue: 3 events, 0 purchases, halted: no\n\n" +
+				"last body sent: {\"user_id\":\"demo-7f3a9c\",\"events\":[{\"name\":\"fn_level_4\",\"params\":{\"level\":4,\"chapter\":1,\"network\":\"Organic\",\"inter_count\":9,\"reward_count\":2,\"session\":12,\"ts\":1764633600123}}],\"signature\":\"9c1e4b7a2f6d8e0b3a5c7d9f1e2b4a6c8d0f2e4b6a8c0d2f4e6b8a0c2d4f6e8b\"}\n" +
+				"reply 200: {\"accepted\":1,\"rejected\":0,\"next_retry_seconds\":0}"),
+				"A status report: several lines and a long one-line body, the kind the toast cannot hold (Run it: the result sheet opens).");
 			r.Condition("revive-offer", () => _game.AwaitingRevive);
 			r.Preset("Rich player", "economy.set-all-balances 99999\neconomy.set-all-items 99");
 			r.Preset("Broke player", "economy.set-all-balances 0\neconomy.set-all-items 0");

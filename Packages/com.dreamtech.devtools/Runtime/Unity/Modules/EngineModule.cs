@@ -265,6 +265,9 @@ namespace DreamTech.DevTools.Unity
 				DevToolsHud.ShowQuickCard(a.Bool(0));
 				return DevResult.Success("quick card " + (DevToolsHud.IsQuickCardOpen ? "shown" : "hidden"));
 			}, "Same as a tap on the DEV pill: the card with level, win / lose / restart and starred commands.");
+			r.Action(Cat, "Show last result", () =>
+				DevToolsHud.ShowLastResult() ? DevResult.Success("result sheet open") : DevResult.Fail("no long result in the log yet"),
+				"The whole answer of the newest command whose answer did not fit the toast (also: tap the toast, or the row in Log).");
 			r.Action(Cat, "Hide HUD", () =>
 			{
 				DevToolsHud.SetHidden(true);

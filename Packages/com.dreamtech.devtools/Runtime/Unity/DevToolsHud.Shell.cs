@@ -150,6 +150,7 @@ namespace DreamTech.DevTools.Unity
 			BuildPill();
 			BuildSearchBox();
 			_toast.AddToClassList("dt-toast--hidden");
+			_toast.RegisterCallback<ClickEvent>(_ => OpenLastLongResult());
 		}
 
 		void BuildHeader()
@@ -465,6 +466,7 @@ namespace DreamTech.DevTools.Unity
 				_root.EnableInClassList("dt-compact", Screen.width > Screen.height);
 				_dockIcon.Kind = _dockBottom ? DevIcon.Shape.ChevronUp : DevIcon.Shape.ChevronDown;
 				_sizeButton.text = Sizes[_size] < 0.5f ? "S" : Sizes[_size] < 0.8f ? "M" : "L";
+				PlaceResult();
 			}
 			_panelElement.style.opacity = Mathf.Max(_alpha, Tuning.MinimumPanelAlpha);
 

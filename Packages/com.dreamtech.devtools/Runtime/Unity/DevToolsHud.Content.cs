@@ -386,9 +386,18 @@ namespace DreamTech.DevTools.Unity
 				item.Add(line);
 				if (entry.Message.Length > 0)
 				{
-					var message = new Label(entry.Message);
+					bool longResult = IsLongResult(entry.Message);
+					var message = new Label(longResult ? Clip(entry.Message, Tuning.ConsoleRowCharacters) : entry.Message);
 					message.AddToClassList("dt-log__message");
 					item.Add(message);
+					if (longResult)
+					{
+						// the whole answer (and Copy) lives in the result sheet; the row stays short so the list scrolls
+						var more = new Label("tap to read all · " + entry.Message.Length.ToString(Inv) + " characters");
+						more.AddToClassList("dt-log__more");
+						item.Add(more);
+						item.RegisterCallback<ClickEvent>(_ => ShowResult(entry));
+					}
 				}
 				_logHost.Add(item);
 			}
