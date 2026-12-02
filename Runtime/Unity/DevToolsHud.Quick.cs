@@ -180,8 +180,9 @@ namespace DreamTech.DevTools.Unity
 				}
 			}
 
-			_quickResult = new Label { pickingMode = PickingMode.Ignore };
+			_quickResult = new Label();
 			_quickResult.AddToClassList("dt-quick__result");
+			_quickResult.RegisterCallback<ClickEvent>(_ => OpenLastLongResult());
 			Show(_quickResult, false);
 			_quick.Add(_quickResult);
 
