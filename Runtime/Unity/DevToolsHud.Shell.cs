@@ -396,10 +396,22 @@ namespace DreamTech.DevTools.Unity
 			if (element.style.display != wanted) element.style.display = wanted;
 		}
 
+		/// <summary>
+		/// The panel's depth / stencil clear covers the whole screen, every frame, even while the HUD draws nothing: on a tiled
+		/// phone GPU a hidden HUD must cost nothing, or it spoils frame-time measurements. Only rounded clipping (the panel, the quick
+		/// card, the result sheet) uses the stencil, so the pill alone goes without it.
+		/// </summary>
+		void UpdateDepthStencilClear(bool visible)
+		{
+			bool needed = visible && (_open || _quickOpen || _resultEntry != null);
+			if (_panelSettings.clearDepthStencil != needed) _panelSettings.clearDepthStencil = needed;
+		}
+
 		void UpdateUi()
 		{
 			if (_root == null) return;
 			bool visible = !_hidden && !SuppressDrawing;
+			UpdateDepthStencilClear(visible);
 			Show(_root, visible);
 			if (!visible) return;
 			bool panelOn = _open;

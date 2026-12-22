@@ -89,6 +89,22 @@ namespace DreamTech.DevTools.Tests
 		static bool IsShown(string name) => Pill().Q(name).resolvedStyle.display != DisplayStyle.None;
 
 		[UnityTest]
+		public IEnumerator Only_an_open_panel_pays_for_the_full_screen_depth_stencil_clear()
+		{
+			PanelSettings Settings() => Object.FindFirstObjectByType<UIDocument>().panelSettings;
+			Assert.IsFalse(Settings().clearDepthStencil, "pill alone");
+			DevToolsHud.Open(true);
+			yield return null;
+			yield return null;
+			Assert.IsTrue(Settings().clearDepthStencil, "panel open: rounded clipping needs a clean stencil");
+			DevToolsHud.SetHidden(true);
+			yield return null;
+			yield return null;
+			Assert.IsFalse(Settings().clearDepthStencil, "hidden");
+			DevToolsHud.SetHidden(false);
+		}
+
+		[UnityTest]
 		public IEnumerator TapOpensTheQuickCardAndASecondTapClosesIt()
 		{
 			var pill = Pill();
