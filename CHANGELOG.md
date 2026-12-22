@@ -2,6 +2,11 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.4.5] - 2026-12-22
+
+### Fixed
+- **HUD đang ẩn không còn tốn GPU.** Panel UI Toolkit xoá depth / stencil cả màn hình mỗi frame, kể cả khi HUD không vẽ gì, nên số đo hiệu năng trên máy yếu bị cộng thêm phần của DevTools. Giờ chỉ xoá khi panel, thẻ nhanh hoặc bảng kết quả đang mở (cần cho phần cắt góc bo). Đo trên Redmi Note 11 (Adreno 610, 1080x2400): GPU bận 82-83% khi viên DEV hiện, 78% khi HUD ẩn. Viên DEV đang hiện vẫn tốn khoảng 4%: ẩn HUD (chạm 3 ngón) trước khi đo.
+
 ## [0.4.4] - 2026-12-02
 
 ### Fixed
